@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.py[cod]
+*.db
+*.sqlite*
+models/
+checkpoints/
+training/private/
+training/cleaned.jsonl
+
+training/online_knowledge.jsonl
+# Local model weights and runtime files
+*.gguf
+models/
+offline/models/*.gguf

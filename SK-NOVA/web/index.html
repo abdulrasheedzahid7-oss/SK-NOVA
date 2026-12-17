@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="SK NOVA — your AI workspace.">
+  <title>SK NOVA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row"><div class="brand-mark">✦</div><div class="brand-name">SK <span>NOVA</span><small>AI WORKSPACE</small></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="Close menu">×</button></div>
+      <button class="new-chat" id="new-chat"><span>＋</span> New chat</button>
+      <div class="history-head"><span>RECENT</span><button class="icon-btn" id="clear-search" title="Clear search">⌕</button></div>
+      <label class="search-wrap"><span>⌕</span><input id="chat-search" type="search" placeholder="Search conversations"></label>
+      <nav id="chat-list" class="chat-list" aria-label="Conversation history"></nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><span class="status-dot" id="status-dot"></span><div><b id="connection-label">Checking AI engine</b><small id="connection-detail">Local API status</small></div></div>
+        <button class="profile-button" id="open-settings"><span class="profile-avatar">SK</span><span><b>SK NOVA</b><small>Workspace settings</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="open-sidebar" aria-label="Open menu">☰</button><div class="top-brand">SK <b>NOVA</b></div><span class="model-pill"><i></i><span id="model-label">AI Workspace</span></span></div><button class="top-action" id="top-settings">Settings <span>⚙</span></button></header>
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="welcome" id="welcome"><div class="welcome-orb"><span>✦</span></div><div class="eyebrow">YOUR INTELLIGENCE WORKSPACE</div><h1>What can I help you<br><em>discover today?</em></h1><p>Ask a question, explore an idea, or turn a complex task into clear next steps.</p><div class="suggestions"><button data-prompt="Explain how artificial intelligence works, with a simple example."><span>✧</span><b>Understand AI</b><small>Learn a complex topic</small></button><button data-prompt="Help me plan and build a Python project step by step."><span>⌘</span><b>Build with code</b><small>Plan a coding project</small></button><button data-prompt="Create a research plan about the future of AI."><span>⌕</span><b>Research a topic</b><small>Explore a new subject</small></button></div></div>
+      </section>
+      <div class="composer-area"><form id="composer" class="composer"><textarea id="prompt" rows="1" maxlength="24000" placeholder="Message SK NOVA..." required></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button id="send" type="submit" aria-label="Send message"><span>↑</span></button></div></form><div class="disclaimer">SK NOVA can make mistakes. Verify important information.</div></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="dialog-head"><div><div class="eyebrow">PREFERENCES</div><h2 id="settings-title">Workspace settings</h2></div><button class="icon-btn" id="close-settings" aria-label="Close settings">×</button></div>
+      <label class="field-label" for="api-key">API key <span>Optional</span></label><input id="api-key" class="text-field" type="password" autocomplete="off" placeholder="Paste a SK NOVA API key if required">
+      <p class="field-note">The key is kept in this browser tab only and is not included in conversation exports.</p>
+      <div class="settings-status" id="settings-status">Checking backend connection…</div>
+      <div class="dialog-actions"><button class="secondary-btn" id="check-health">Check connection</button><button class="primary-btn" id="save-settings">Save settings</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
