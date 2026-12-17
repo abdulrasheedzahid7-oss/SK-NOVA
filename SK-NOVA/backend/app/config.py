@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     max_input_chars: int = 24000
     access_token_ttl_hours: int = 24
     cors_origins: str = "http://127.0.0.1:8000,http://localhost:8000"
+    nova_providers_json: str = "[]"
+    nova_max_parallel: int = 3
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
