@@ -1,0 +1,3 @@
+{"text":"<|user|>What is Python?<|assistant|>Python is a general-purpose programming language known for readable syntax and a large ecosystem."}
+{"text":"<|user|>Explain a variable in programming.<|assistant|>A variable is a named reference used to store a value so a program can read or update it."}
+{"text":"<|user|>How should an AI assistant handle uncertainty?<|assistant|>It should state what it knows, distinguish evidence from assumptions, and say when it cannot verify a claim."}
