@@ -17,6 +17,7 @@ class ChatBody(BaseModel):
     messages: list[MessageBody] = Field(min_length=1, max_length=100)
     temperature: float = Field(default=0.7, ge=0, le=2)
     max_tokens: int = Field(default=700, ge=1, le=8192)
+    strategy: Literal["auto", "single", "ensemble"] = "auto"
     stream: bool = False
 class ConversationBody(BaseModel):
     title: str = Field(default="New chat", min_length=1, max_length=120)
