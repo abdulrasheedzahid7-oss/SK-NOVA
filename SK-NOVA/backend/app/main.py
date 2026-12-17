@@ -10,6 +10,8 @@ from .schemas import RegisterBody, LoginBody, KeyBody, ChatBody, ConversationBod
 from .security import hash_password, verify_password, digest_token, new_session_token, new_api_key, session_ttl_seconds
 from .auth import require_session, require_api_user
 from .brain.model_client import ModelClient, BrainUnavailable
+from .brain.ensemble import EnsembleClient
+from .brain.model_discovery import search_public_models
 from .brain.prompt import build_messages
 from .brain.knowledge import search_knowledge, add_document
 
@@ -17,7 +19,7 @@ app = FastAPI(title=settings.app_name, version="0.2.0", description="SK NOVA AI 
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list,
                    allow_credentials=False, allow_methods=["GET","POST","DELETE"],
                    allow_headers=["Authorization","Content-Type"])
-brain = ModelClient()
+brain = EnsembleClient(ModelClient())
 WEB = Path(__file__).resolve().parents[2] / "web"
 
 @app.on_event("startup")
@@ -39,6 +41,15 @@ def health():
 @app.get("/v1/models")
 def models(_user=Depends(require_api_user)):
     return {"object":"list","data":[{"id":settings.model_name,"object":"model","owned_by":"sk-nova"}]}
+
+@app.get("/v1/model-catalog/search")
+async def model_catalog_search(q: str = "", limit: int = 20, _user=Depends(require_api_user)):
+    """Search public model metadata; this does not download or run model weights."""
+    try:
+        data = await search_public_models(q, limit)
+        return {"object":"list","source":"huggingface_hub_metadata","data":data}
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 @app.post("/v1/auth/register")
 def register(body: RegisterBody):
@@ -137,8 +148,9 @@ async def chat(body: ChatBody, _user=Depends(require_api_user)):
     if body.stream: raise HTTPException(status_code=400,detail="Streaming is not implemented yet.")
     if sum(len(m.content) for m in body.messages) > settings.max_input_chars:
         raise HTTPException(status_code=413,detail="Input too large")
-    payload = body.model_dump()
+    payload = body.model_dump(exclude={"strategy"})
     payload["model"] = body.model or settings.model_name
+    payload["nova_strategy"] = body.strategy
     last_user = next((m.content for m in reversed(body.messages) if m.role == "user"), "")
     retrieved = search_knowledge(last_user, 4)
     payload["messages"] = build_messages(body.messages, retrieved)
